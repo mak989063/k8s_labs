@@ -28,6 +28,6 @@ kubectl describe rs -n deployment-namespace
 # Inspect Pods
 kubectl describe pods -n deployment-namespace
 
-# Cleanup (Optional)
+# Cleanup (-Optional-)
 kubectl delete deployment web-app-deployment -n deployment-namespace
 kubectl delete namespace deployment-namespace
