@@ -1,4 +1,4 @@
-# Description
+# Description lab-3
     This lab introduces the concept of ReplicaSets in Kubernetes. ReplicaSets are used to ensure that a specified number of Pod replicas are running at all times.
 
     You will start by creating a single Pod with a specific label, and then create a ReplicaSet that manages this Pod along with additional replicas.

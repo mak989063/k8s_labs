@@ -1,4 +1,4 @@
-# Scenario
+# Scenario - 2
     You are deploying a web application that takes a few seconds to initialize its database connections before it can serve traffic. Without a readiness check, Kubernetes might mistakenly treat a starting Pod as "Ready" and send user traffic to it, resulting in "502 Bad Gateway" errors.
 
     To prevent this, you must configure a Readiness Probe. This instructs Kubernetes to check a specific endpoint (like /) and only mark the Pod as "Ready" (1/1) once the application actually responds successfully.

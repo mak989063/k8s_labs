@@ -1,6 +1,5 @@
-# Scenario
+# Scenario - 1
     You are deploying a critical data processing unit for a resource-constrained edge device. This application follows the "Producer-Consumer Pattern" within a single Pod.
-
     The Producer: Generates critical data logs.
     The Consumer: Processes these logs in real-time.
     The Constraint: Because the edge node has limited hardware, you must strictly define the CPU and Memory usage for both containers to ensure the Kubernetes scheduler places them correctly and kills them if they misbehave (OOM).
