@@ -1,0 +1,32 @@
+# 1. Create the Deployment:
+#       Create a manifest named progressive-deployment.yaml.
+#       Name: auth-api.
+#       Replicas: 10.
+#       Image: nginx:1.20 (Simulating v1).
+#       Strategy: RollingUpdate with maxUnavailable: 1 and maxSurge: 1.
+#       Critical Constraint: Set minReadySeconds to 10. This forces Kubernetes to wait 10 seconds after a pod is Ready before counting it as "Available", giving you a window to pause the rollout.
+#       Note: We use minReadySeconds: 10 here to intentionally slow down the rollout so you have time to pause it.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-api
+spec:
+  replicas: 10
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 1
+  minReadySeconds: 10
+  selector:
+    matchLabels:
+      app: auth-api
+  template:
+    metadata:
+      labels:
+        app: auth-api
+    spec:
+      containers:
+      - name: auth-api
+        image: nginx:1.20

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: gauntlet-pod
+spec:
+  containers:
+  - name: main-app
+    image: busybox
+    # Bug 2: Typo in the command causing a CrashLoopBackOff
+    command: ["/bin/sh", "-c", "echo Starting Application...; slpeep 3600"]
+    resources:
+      requests:
+        # Bug 1: Impossible resource request causing Pending state
+        memory: "20Gi"
+        cpu: "4"
