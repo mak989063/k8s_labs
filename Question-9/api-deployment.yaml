@@ -1,0 +1,28 @@
+# 1. Deploy the Application:
+#
+#    Create a Deployment manifest named api-deployment.yaml.
+#    Name: api-service
+#    Image: nginx
+#    Replicas: 1
+#    Resource Requests: Set the CPU request for the container to 100m.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-service
+  template:
+    metadata:
+      labels:
+        app: api-service
+    spec:
+      containers:
+      - name: nginx-container
+        image: nginx
+        resources:
+          requests:
+            cpu: "100m"
