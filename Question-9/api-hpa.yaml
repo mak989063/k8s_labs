@@ -1,0 +1,27 @@
+# 2. Configure the Autoscaler:
+
+#   Create an HPA manifest named api-hpa.yaml.
+#   Name: api-service
+#   Target: Target the api-service Deployment.
+#   Target CPU Utilization: 50 (50%)
+#   Minimum Replicas: 2
+#   Maximum Replicas: 10
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api-service
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api-service
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 50
