@@ -1,0 +1,45 @@
+### 2. Implement the Policy:
+
+#    Create a manifest named api-egress.yaml.
+##    Name the policy allow-db-and-dns.
+#   Deploy it in the secure-dns namespace.
+#   Target: Apply the policy to the API pod (Label: app: api).
+#    PolicyType: Egress.
+
+# 3. Define Rules:
+
+#  Rule 1 (Database): Allow Egress to the pod with label app: db on TCP port 5432.
+# Rule 2 (DNS): Allow Egress to the namespace with label name: kube-system on UDP port 53.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-db-and-dns
+  namespace: secure-dns
+spec:
+  podSelector:
+    matchLabels:
+      app: api
+
+  policyTypes:
+  - Egress
+
+  egress:
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: secure-dns
+      podSelector:
+        matchLabels:
+          app: db
+    ports:
+    - protocol: TCP
+      port: 5432
+
+  - to:
+    - namespaceSelector:
+        matchLabels:
+          name: kube-system
+    ports:
+    - protocol: UDP
+      port: 53

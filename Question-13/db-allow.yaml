@@ -1,0 +1,28 @@
+# 1. Implement the Firewall:
+#
+#   Create a Network Policy manifest named db-allow.yaml.
+#    The policy must be named db-guard.
+#    It must be created in the secure-db namespace.
+#    Target: Apply this policy to the Database pod (Label: app: db).
+#    Rule: Allow Ingress (incoming) traffic only from the API pod (Label: app: api).
+#    Port: Restrict the traffic to TCP port 5432.
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-guard
+  namespace: secure-db
+spec:
+  podSelector:
+    matchLabels:
+      app: db
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: api
+    ports:
+    - protocol: TCP
+      port: 5432

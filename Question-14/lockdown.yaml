@@ -1,0 +1,17 @@
+# 2. Implement the Lockdown:
+#
+#    Create a Network Policy manifest named lockdown.yaml.
+#    The policy must be named default-deny.
+#    It must be deployed inside the secure-project namespace.
+#    Target: It must select ALL pods in the namespace.
+#    Rule: It must control Ingress traffic but allow nothing (empty allow list).
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: default-deny
+  namespace: secure-project
+spec:
+  podSelector: {}
+  policyTypes:
+  - Ingress
