@@ -1,0 +1,7 @@
+# Write a YAML file to define a new namespace called assignment-namespace.
+# Apply the file and verify that the namespace was created successfully.
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: assignment-namespace

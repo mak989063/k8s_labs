@@ -1,0 +1,31 @@
+### 2. Create a Multi-Container Pod
+#   Write a YAML file that defines a Pod named web-server-pod inside assignment-namespace.
+#   The Pod should have two containers:
+#   nginx-container using the nginx image, exposing port 80, and writing logs into /var/log/nginx.
+#   log-sidecar using the busybox image, running a command to continuously read (tail) the Nginx access log file.
+#   Use a shared emptyDir volume named shared-logs mounted at /var/log/nginx in both containers.
+#   Apply this Pod YAML to create the Pod in the cluster.
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: web-server-pod
+  namespace: assignment-namespace
+spec:
+  containers:
+  - name: nginx-container
+    image: nginx
+    ports:
+    - containerPort: 80
+    volumeMounts:
+    - name: shared-logs
+      mountPath: /var/log/nginx
+  - name: log-sidecar
+    image: busybox
+    command: ["sh", "-c", "tail -f /var/log/nginx/access.log"]
+    volumeMounts:
+    - name: shared-logs
+      mountPath: /var/log/nginx
+  volumes:
+  - name: shared-logs
+    emptyDir: {}
