@@ -1,0 +1,58 @@
+### 1. Define the Shared Storage:
+
+    #Create a Pod named adapter-pod.
+    #Configure the Pod so that both containers can share files via a volume named logs-vol (type emptyDir).
+
+### 2. The Legacy Application (Main Container):
+
+    #Name: legacy-app
+    #Image: busybox
+    #Requirement: This container must simulate a running app by appending a log line containing the current date to /var/log/legacy.log every 5 seconds.
+    #Format: The log line should look like: [LEGACY] System OK <date>.
+
+### 3. The Adapter (Sidecar Container):
+
+    #Name: adapter
+    #Image: busybox
+    #Requirement: This container must continuously monitor the /var/log/legacy.log file created by the main container.
+    #Transformation: For every new line written to the legacy log, the sidecar must format it into a JSON object {"log": "<content>"} and append it to a new file named /var/log/json.log.
+
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: adapter-pod
+spec:
+  containers:
+    - name: legacy-app
+      image: busybox
+      command:
+        - /bin/sh
+        - -c
+      args:
+        - |
+          while true; do
+            echo "[LEGACY] System OK $(date)" >> /var/log/legacy.log
+            sleep 5
+          done
+      volumeMounts:
+        - name: logs-vol
+          mountPath: /var/log
+
+    - name: adapter
+      image: busybox
+      command:
+        - /bin/sh
+        - -c
+      args:
+        - |
+          tail -F /var/log/legacy.log | while read line; do
+            printf '{"log":"%s"}\n' "$line" >> /var/log/json.log
+          done
+      volumeMounts:
+        - name: logs-vol
+          mountPath: /var/log
+
+  volumes:
+    - name: logs-vol
+      emptyDir: {}
