@@ -1,0 +1,19 @@
+### 2. Create a RoleBinding
+
+#   Create a RoleBinding manifest named pod-reader-binding in the same namespace.
+#   Bind this Role to the User named default (not a ServiceAccount).
+#   The RoleBinding should correctly reference the Role (pod-reader) and the subject type should be User.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: pod-reader-binding
+  namespace: default
+subjects:
+- kind: User
+  name: default
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: Role
+  name: pod-reader
+  apiGroup: rbac.authorization.k8s.io

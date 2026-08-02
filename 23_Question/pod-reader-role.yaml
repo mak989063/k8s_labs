@@ -1,0 +1,14 @@
+### 1. Create a Role
+#    In the default namespace, define a YAML manifest for a Role named pod-reader.
+#    This Role should allow performing the following actions on the pods resource: get, watch, list
+#    Ensure that the Role’s apiGroups field is empty (""), since Pods belong to the core API group.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: pod-reader
+  namespace: default
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "watch", "list"]
