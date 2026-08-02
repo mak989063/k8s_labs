@@ -1,0 +1,26 @@
+#Create a Deployment named api-service.
+#    Image: nginx
+#    Replicas: 1
+#    Resources: Set the initial resource requests to 500 millicores of CPU and 1 GiB of memory. (simulating an oversized, unoptimized pod).
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api-service
+  template:
+    metadata:
+      labels:
+        app: api-service
+    spec:
+      containers:
+      - name: api-service
+        image: nginx
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"

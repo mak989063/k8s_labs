@@ -1,0 +1,18 @@
+#Configure VPA (Observation Mode):
+#Create a VPA manifest named api-vpa.yaml.
+#    Name: api-vpa
+#    Target: Target the api-service deployment.
+#    Update Policy: Configure the update mode to Off.
+#    Apply this manifest.
+
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: api-vpa
+spec:
+  targetRef:
+    apiVersion: "apps/v1"
+    kind: Deployment
+    name: api-service
+  updatePolicy:
+    updateMode: "Off"
