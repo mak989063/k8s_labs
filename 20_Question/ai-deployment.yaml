@@ -1,0 +1,36 @@
+### 1. Create the Resource-Constrained Deployment
+#    Create a manifest ai-deployment.yaml.
+#    Name: ai-processor
+#   Replicas: 3
+#   Image: nginx:1.20
+#    Resource Requests: memory: 100Mi, cpu: 100m.
+#   Strategy: RollingUpdate
+#   maxUnavailable: 0 (Constraint: Do not kill old pods until new ones are ready).
+#   maxSurge: 2 (Aggressive: Try to create 2 new pods immediately).
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-processor
+spec:
+  replicas: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 2
+  selector:
+    matchLabels:
+      app: ai-processor
+  template:
+    metadata:
+      labels:
+        app: ai-processor
+    spec:
+      containers:
+      - name: ai-processor
+        image: nginx:1.20
+        resources:
+          requests:
+            memory: "100Mi"
+            cpu: "100m"
