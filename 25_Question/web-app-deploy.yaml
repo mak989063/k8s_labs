@@ -1,0 +1,54 @@
+## 1. Namespace Preparation:
+#All resources must be created in the k8s-lab namespace.
+## 2. Deployment Configuration:
+#Create a Deployment named web-app-deploy with 1 replica.
+#Volume: Define an emptyDir volume named shared-data at the Pod level.
+## 3. The Init Container (The Fetcher):
+
+#Add an initContainers block to the Pod spec.
+#Name: content-fetcher
+#Image: busybox:stable
+#Volume Mount: Mount shared-data to /app-data.
+#Command: Execute a shell command that writes an HTML file: sh -c 'echo "<h1>Welcome to the Interview Lab</h1>" > /app-data/index.html'
+
+## 4. The Main Container (The Web Server):
+
+#Add a containers block for the main application.
+#Name: nginx-web
+#Image: nginx:stable
+#Volume Mount: Mount shared-data to /usr/share/nginx/html (the default Nginx web root).
+#Port: Expose container port 80.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app-deploy
+  namespace: k8s-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      volumes:
+      - name: shared-data
+        emptyDir: {}
+      initContainers:
+      - name: content-fetcher
+        image: busybox:stable
+        volumeMounts:
+        - name: shared-data
+          mountPath: /app-data
+        command: ["sh", "-c", "echo \"<h1>Welcome to the Interview Lab</h1>\" > /app-data/index.html"]
+      containers:
+      - name: nginx-web
+        image: nginx:stable
+        volumeMounts:
+        - name: shared-data
+          mountPath: /usr/share/nginx/html
+        ports:
+        - containerPort: 80
