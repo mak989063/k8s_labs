@@ -1,0 +1,17 @@
+#Scope (RoleBinding): 
+#Bind this ClusterRole to the cicd-main ServiceAccount only within the production namespace. 
+#Name the binding cicd-production-binding.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: cicd-production-binding
+  namespace: production
+subjects:
+- kind: ServiceAccount
+  name: cicd-main
+  namespace: production
+roleRef:
+  kind: ClusterRole
+  name: cicd-deployer
+  apiGroup: rbac.authorization.k8s.io

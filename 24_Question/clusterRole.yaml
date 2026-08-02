@@ -1,0 +1,17 @@
+#Create a ClusterRole named cicd-deployer with the following rules:
+#  Allowed Resources: deployments, services, configmaps (API groups: apps, "").
+#  Allowed Verbs: get, list, create, update, patch.
+#  Forbidden Verbs: delete.
+#  Forbidden Resources: secrets, roles, rolebindings.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cicd-deployer
+rules:
+- apiGroups: ["apps"]
+  resources: ["deployments"]
+  verbs: ["get", "list", "create", "update", "patch"]
+- apiGroups: [""]
+  resources: ["services", "configmaps"]
+  verbs: ["get", "list", "create", "update", "patch"]
