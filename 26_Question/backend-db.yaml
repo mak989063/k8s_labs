@@ -1,0 +1,38 @@
+# Deploy a Deployment named backend-db with the label app: backend. 
+#(Use the nginx:stable image on port 80 to act as our mock database answering HTTP pings).
+#Expose it internally with a Service named backend-svc on port 80.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend-db
+  namespace: k8s-lab
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend-db
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-svc
+  namespace: k8s-lab
+spec:
+  selector:
+    app: backend
+  ports:
+  - protocol: TCP
+    port: 80

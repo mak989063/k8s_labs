@@ -1,0 +1,43 @@
+#Deploy a Deployment named frontend-app with the label app: frontend.
+#Init Container: Name it wait-for-db. Use the busybox:stable image. It must run a loop checking the backend service until it gets a successful HTTP response (e.g., wget -q -O- http://backend-svc).
+#Main Container: Name it web. Use the nginx:stable image on port 80.
+#Expose it internally with a Service named frontend-svc on port 80.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: frontend-app
+  namespace: k8s-lab
+  labels:
+    app: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: frontend
+  template:
+    metadata:
+      labels:
+        app: frontend
+    spec:
+      initContainers:
+      - name: wait-for-db
+        image: busybox:stable
+        command: ["sh", "-c", "until wget -q -O- http://backend-svc; do echo waiting for backend; sleep 2; done;"]
+      containers:
+      - name: web
+        image: nginx:stable
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: frontend-svc
+  namespace: k8s-lab
+spec:
+  selector:
+    app: frontend
+  ports:
+  - protocol: TCP
+    port: 80

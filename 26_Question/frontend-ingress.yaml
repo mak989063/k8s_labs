@@ -1,0 +1,19 @@
+#Create an Ingress named frontend-ingress.
+#Configure it to route all HTTP traffic (/ prefix) to your frontend-svc on port 80.
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: frontend-ingress
+  namespace: k8s-lab
+spec:
+  rules:
+  - http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: frontend-svc
+            port:
+              number: 80

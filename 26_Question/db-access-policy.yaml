@@ -1,0 +1,21 @@
+#Create a NetworkPolicy named db-access-policy.
+#It must target the backend pods (app: backend).
+#It must explicitly allow Ingress traffic ONLY 
+#from pods bearing the label app: frontend. (By default, selecting a pod in a NetworkPolicy drops all other unapproved traffic).
+
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: db-access-policy
+  namespace: k8s-lab
+spec:
+  podSelector:
+    matchLabels:
+      app: backend
+  policyTypes:
+  - Ingress
+  ingress:
+  - from:
+    - podSelector:
+        matchLabels:
+          app: frontend
