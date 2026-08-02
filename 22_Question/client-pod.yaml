@@ -1,0 +1,18 @@
+#Deploy the Cross-Namespace Client:
+#Create a manifest named client-pod.yaml.
+#Define a Pod named cross-ns-client using the busybox image.
+#Deploy this pod in the default namespace.
+#The Fix: To prove you can reach the production service, configure the cross-ns-client container to run a continuous loop that fetches the webpage from the prod-api-service using its FQDN.
+#Use this exact command array: command: ["sh", "-c", "while true; do wget -qO- prod-api-service.production.svc.cluster.local; sleep 5; done"]
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cross-ns-client
+  namespace: default
+spec:
+  containers:
+  - name: cross-ns-client
+    image: busybox
+    command: ["sh", "-c", "while true; do wget -qO- prod-api-service.production.svc.cluster.local; sleep 5; done"]
+  

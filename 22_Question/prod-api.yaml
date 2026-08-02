@@ -1,0 +1,34 @@
+#Deploy the Target Service:
+#Inside the production namespace, create a Deployment named prod-api using the nginx image.
+#Expose this deployment as a ClusterIP Service named prod-api-service on port 80 inside the production namespace.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prod-api
+  namespace: production
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prod-api
+  template:
+    metadata:
+      labels:
+        app: prod-api
+    spec:
+      containers:
+      - name: prod-api
+        image: nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prod-api-service
+  namespace: production
+spec:
+  selector:
+    app: prod-api
+  ports:
+  - protocol: TCP
+    port: 80
