@@ -1,0 +1,48 @@
+### 01-baseline.yaml
+
+#        Create the subpath-lab Namespace.
+#        Create the app-settings ConfigMap (config.txt: "Version 1").
+#       Create the demo-app Deployment with pod template label demo-app.
+#        Image: busybox, Command: ["/bin/sh", "-c", "while true; do sleep 3600; done"]
+#        Volume Mount: name: config-vol, mountPath: /etc/app/config.txt, subPath: config.txt
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: subpath-lab
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-settings
+  namespace: subpath-lab
+data:
+  config.txt: "Version 1"
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: demo-app
+  namespace: subpath-lab
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo-app
+  template:
+    metadata:
+      labels:
+        app: demo-app
+    spec:
+      containers:
+      - name: demo-app
+        image: busybox
+        command: ["/bin/sh", "-c", "while true; do sleep 3600; done"]
+        volumeMounts:
+        - name: config-vol
+          mountPath: /etc/app/config.txt
+          subPath: config.txt
+      volumes:
+      - name: config-vol
+        configMap:
+          name: app-settings
