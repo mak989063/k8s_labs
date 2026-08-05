@@ -1,122 +1,261 @@
 # Kubernetes Hands-On Labs
 
-A collection of hands-on Kubernetes labs, YAML manifests, troubleshooting exercises, and practical scenarios created to strengthen core Kubernetes administration, application deployment, networking, and debugging skills.
+A comprehensive collection of hands-on Kubernetes labs, production-style troubleshooting scenarios, and declarative YAML manifests designed to build practical Kubernetes administration and platform engineering skills.
 
-This repository documents my practical Kubernetes learning journey through scenario-based exercises and command-line labs.
+This repository documents my Kubernetes learning journey through scenario-driven exercises covering application deployment, networking, security, configuration management, RBAC, storage, and real-world troubleshooting.
 
-## Topics Covered
+---
 
-- Pods and multi-container Pods
-- Shared volumes using `emptyDir`
-- Resource requests and limits
-- Liveness and readiness probes
-- ReplicaSets and Pod adoption
-- Deployments and replica management
-- Rolling updates and rollout strategies
-- Manual pause and resume of Deployments
-- Progressive deployment workflows
-- Kubernetes Services
-- ClusterIP, NodePort, and LoadBalancer Services
-- Labels and Service selectors
-- Endpoints and EndpointSlices
-- Namespace-based resource management
-- Kubernetes troubleshooting
-- `Pending` Pod diagnosis
-- `CrashLoopBackOff` troubleshooting
+# What You'll Find
 
-## Repository Structure
+- ✅ 50+ Hands-on Kubernetes Labs
+- ✅ Production-style troubleshooting scenarios
+- ✅ RBAC & Security implementations
+- ✅ ConfigMaps & Secrets
+- ✅ Ingress & Network Policies
+- ✅ Init Containers & Shared Volumes
+- ✅ Real-world debugging using `kubectl`
+- ✅ Interview-focused Kubernetes exercises
+
+---
+
+# Topics Covered
+
+## Core Workloads
+
+- Pods and Multi-Container Pods
+- ReplicaSets and Pod Adoption
+- Deployments and Replica Management
+- Scaling and Self-Healing
+- Rolling Updates and Rollbacks
+- Progressive Deployment Strategies
+- Pause and Resume Deployments
+
+---
+
+## Configuration Management
+
+- ConfigMaps
+- Secrets
+- Environment Variable Injection
+- Volume-mounted ConfigMaps
+- Secret Management
+- ConfigMap Live Synchronization
+- `subPath` Limitations
+- Base64 Encoding & Decoding
+- Secret Injection Troubleshooting
+
+---
+
+## Storage & Volumes
+
+- `emptyDir`
+- Shared Volumes
+- Init Containers
+- Volume Mounts
+- `subPath`
+- Configuration File Injection
+
+---
+
+## Networking
+
+- ClusterIP Services
+- NodePort Services
+- LoadBalancer Services
+- Labels & Selectors
+- Endpoints & EndpointSlices
+- Kubernetes DNS
+- Ingress
+- TLS Secrets
+- Service Discovery
+
+---
+
+## Security & RBAC
+
+- ServiceAccounts
+- Roles
+- ClusterRoles
+- RoleBindings
+- Least Privilege Access
+- RBAC Impersonation
+- Secret Access Patterns
+- Workload Identity Best Practices
+
+---
+
+## Network Security
+
+- Network Policies
+- Pod-to-Pod Communication
+- Namespace Isolation
+- Micro-Segmentation
+
+---
+
+## Resource Management
+
+- Resource Requests & Limits
+- ResourceQuota
+- Namespace Resource Isolation
+- Noisy Neighbor Prevention
+
+---
+
+## Kubernetes Administration
+
+- Namespaces
+- Labels
+- Selectors
+- Annotations
+- YAML Resource Management
+- Rolling Restarts
+- Patch Operations
+- Exporting Live Resources
+
+---
+
+## Troubleshooting Scenarios
+
+- Pending Pods
+- CrashLoopBackOff
+- CreateContainerConfigError
+- ImagePullBackOff
+- Init Container Failures
+- ConfigMap Synchronization Issues
+- Secret Injection Failures
+- ResourceQuota Violations
+- RBAC Permission Troubleshooting
+- Service Selector Mismatches
+- Deployment Rollout Failures
+- Pod Scheduling Issues
+
+---
+
+# Repository Structure
 
 ```text
 k8s_labs/
 │
-├── Question-1/
-│   ├── manifests
+├── Question-01/
 │   ├── scenario.md
-│   └── commands.md
+│   ├── commands.md
+│   ├── 01-baseline.yaml
+│   ├── 02-fix.yaml
+│   └── ...
 │
-├── Question-2/
-│   ├── manifests
+├── Question-02/
 │   ├── scenario.md
-│   └── commands.md
+│   ├── commands.md
+│   └── ...
 │
 ├── ...
 │
-├── Question-N/
-│   ├── my-deployment.yaml
-│   ├── scenario.md
-│   └── commands.md
-│
-├── .gitignore
+├── README.md
 ├── LICENSE
-└── README.md
+└── .gitignore
 ```
 
-Each lab contains some or all of the following:
+---
 
-- `scenario.md` — Lab objective, requirements, tasks, and expected outcome.
-- `commands.md` — Commands used to deploy, inspect, troubleshoot, and verify Kubernetes resources.
-- YAML manifests — Declarative Kubernetes resource definitions used in the lab.
+# Each Lab Contains
 
-## Learning Approach
+- **scenario.md** – Problem statement, objectives, tasks, and expected outcome.
+- **commands.md** – Deployment, verification, debugging, and troubleshooting commands.
+- **YAML manifests** – Declarative Kubernetes resource definitions.
+- **Production troubleshooting scenarios** – Real-world issues and remediation steps.
 
-The labs follow a practical workflow:
+---
+
+# Learning Workflow
 
 ```text
 Understand the Scenario
-        ↓
-Create Kubernetes Resources
-        ↓
-Apply the Configuration
-        ↓
-Inspect Resource State
-        ↓
-Troubleshoot Failures
-        ↓
-Fix the Configuration
-        ↓
-Verify the Expected Outcome
+          ↓
+Design Kubernetes Resources
+          ↓
+Deploy Using YAML
+          ↓
+Validate Resource State
+          ↓
+Investigate Failures
+          ↓
+Apply Fixes
+          ↓
+Verify Expected Outcome
+          ↓
+Capture Operational Learnings
 ```
 
-The focus is on understanding Kubernetes behavior through hands-on implementation rather than only studying theoretical concepts.
+---
 
-## Tools Used
+# Tools Used
 
 - Kubernetes
 - kubectl
 - YAML
-- Docker-based Kubernetes lab environments
+- Docker-based Kubernetes Lab Environment
+- BusyBox
+- NGINX
+- OpenSSL (TLS Labs)
 
-## Key Concepts Practiced
+---
 
-### Workload Management
+# Skills Practiced
 
-Creating and managing Pods, ReplicaSets, and Deployments while understanding desired state, self-healing, scaling, and controller behavior.
+## Workload Management
 
-### Application Networking
+Deploying and managing Pods, ReplicaSets, Deployments, rolling updates, scaling, rollout history, and controller reconciliation.
 
-Using Kubernetes Services to provide stable network access to applications and understanding the differences between ClusterIP, NodePort, and LoadBalancer Service types.
+---
 
-### Service Discovery
+## Configuration Management
 
-Understanding how labels, selectors, EndpointSlices, and Kubernetes DNS enable reliable communication between applications.
+Managing ConfigMaps and Secrets, environment variables, mounted volumes, live configuration updates, and production configuration patterns.
 
-### Deployment Strategies
+---
 
-Practicing rolling updates, `maxSurge`, `maxUnavailable`, `minReadySeconds`, rollout pause/resume, and controlled progressive deployments.
+## Kubernetes Networking
 
-### Troubleshooting
+Implementing Services, DNS-based service discovery, Ingress resources, TLS termination, labels, selectors, and traffic routing.
 
-Diagnosing Kubernetes failures using commands such as:
+---
+
+## Security
+
+Applying RBAC, Roles, ClusterRoles, RoleBindings, ServiceAccounts, least-privilege access, Secret management, and NetworkPolicies.
+
+---
+
+## Cluster Operations
+
+Managing namespaces, ResourceQuotas, rolling restarts, patch operations, YAML exports, and declarative resource management.
+
+---
+
+## Troubleshooting
+
+Diagnosing Kubernetes issues using:
 
 ```bash
 kubectl get
 kubectl describe
 kubectl logs
 kubectl logs --previous
+kubectl exec
 kubectl get events
 kubectl rollout status
+kubectl auth can-i
+kubectl top
+kubectl patch
+kubectl rollout restart
 ```
 
-## Goal
+---
 
-The goal of this repository is to build strong practical Kubernetes skills through repeatable labs, troubleshooting exercises, and scenario-based implementations relevant to DevOps, Platform Engineering, and Site Reliability Engineering roles.
+# Goal
+
+The goal of this repository is to build production-ready Kubernetes skills through repeatable hands-on labs, troubleshooting exercises, and scenario-based implementations aligned with modern **DevOps**, **Platform Engineering**, **Cloud Infrastructure**, and **Site Reliability Engineering (SRE)** practices.
+
+This repository emphasizes practical learning by reproducing real-world operational scenarios, debugging Kubernetes failures, implementing security best practices, and understanding how Kubernetes behaves in production environments.
