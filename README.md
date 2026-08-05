@@ -6,16 +6,16 @@ This repository documents my Kubernetes learning journey through scenario-driven
 
 ---
 
-# What You'll Find
+## What You'll Find
 
-- ✅ 50+ Hands-on Kubernetes Labs
-- ✅ Production-style troubleshooting scenarios
-- ✅ RBAC & Security implementations
-- ✅ ConfigMaps & Secrets
-- ✅ Ingress & Network Policies
-- ✅ Init Containers & Shared Volumes
-- ✅ Real-world debugging using `kubectl`
-- ✅ Interview-focused Kubernetes exercises
+- 🚀 **50+ Production-inspired Kubernetes Labs**
+- 🔧 **Hands-on troubleshooting** for Pods, Deployments, Services, and networking
+- 🔐 **RBAC, ServiceAccounts & Kubernetes Security** implementations
+- ⚙️ **ConfigMaps, Secrets & Configuration Management**
+- 🌐 **Services, Ingress, DNS & Network Policies**
+- 📦 **Volumes, Init Containers & Storage** use cases
+- 🩺 **Real-world Kubernetes debugging** with `kubectl` and production workflows
+- 🎯 **Interview-oriented scenarios** for DevOps, Platform Engineering & SRE professionals
 
 ---
 
