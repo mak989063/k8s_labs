@@ -1,0 +1,31 @@
+#Create a file named host-ingress.yaml.
+#Define the spec.rules section to map the two domains to their respective backend services.
+#Host based routing is used to route traffic to the appropriate service based on the requested host.
+#Apply the manifest.
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: host-ingress
+spec:
+  rules:
+  - host: admin.company.com
+    http:
+      paths: 
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: admin-service
+              port:
+                number: 80
+  - host: api.company.com
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: api-service
+              port:
+                number: 80

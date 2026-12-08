@@ -1,0 +1,39 @@
+# Admin App: Create a Deployment named admin-app using the image httpd:alpine. Expose it as a Service named admin-service on Port 80.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: admin-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: admin-app
+  template:
+    metadata:
+      labels:
+        app: admin-app
+    spec:
+      containers:
+      - name: admin-app
+        image: httpd:alpine
+        resources:
+          requests:
+            cpu: 100m
+            memory: 64Mi
+          limits:
+            cpu: 250m
+            memory: 128Mi
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: admin-service
+spec:
+  selector: 
+    app: admin-app
+  ports:
+  - protocol: TCP 
+    port: 80
