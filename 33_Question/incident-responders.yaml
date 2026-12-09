@@ -1,0 +1,15 @@
+#Create a ClusterRoleBinding named incident-responders.
+#Bind the break-glass-viewer role to the on-call-user.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: incident-responders
+subjects:
+- kind: User
+  name: on-call-user
+  apiGroup: rbac.authorization.k8s.io
+roleRef:
+  kind: ClusterRole
+  name: break-glass-viewer
+  apiGroup: rbac.authorization.k8s.io

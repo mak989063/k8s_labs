@@ -1,0 +1,17 @@
+
+#Create a RoleBinding named ns-admin-binding in team-alpha.
+#Bind the pre-existing admin ClusterRole to the team-lead ServiceAccount.
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: ns-admin-binding
+  namespace: team-alpha
+subjects:
+- kind: ServiceAccount
+  name: team-lead
+  namespace: team-alpha
+roleRef:
+  kind: ClusterRole
+  name: admin
+  apiGroup: rbac.authorization.k8s.io

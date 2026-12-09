@@ -1,0 +1,14 @@
+#Create a ClusterRole named break-glass-viewer.
+#Grant global read access (* resources) and debug access (pods/exec, pods/log).
+
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: break-glass-viewer
+rules:
+- apiGroups: ["*"]
+  resources: ["*"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["pods/log", "pods/exec"]
+  verbs: ["get", "create"]
