@@ -1,0 +1,73 @@
+apiVersion: ops.example.com/v1
+kind: AppConfig
+metadata:
+  name: my-app
+  namespace: rbac-lab
+spec:
+  image: "nginx:latest"
+---
+# The Flawed RBAC Identity
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: operator-sa
+  namespace: rbac-lab
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: operator-role
+  namespace: rbac-lab
+rules:
+- apiGroups: ["ops.example.com"]
+  resources: ["appconfigs"]
+  verbs: ["get", "list", "watch", "update", "patch"]
+# FLAW: Missing the appconfigs/status resource!
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: operator-binding
+  namespace: rbac-lab
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: operator-role
+subjects:
+- kind: ServiceAccount
+  name: operator-sa
+  namespace: rbac-lab
+---
+# The Mock Operator
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mock-operator
+  namespace: rbac-lab
+spec:
+  serviceAccountName: operator-sa
+  containers:
+  - name: operator
+    image: bitnami/kubectl:latest
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 128Mi
+    command: ["/bin/sh", "-c"]
+    args:
+    - |
+      echo "Starting Operator Reconciliation Loop..."
+      while true; do
+        echo "Attempting to update AppConfig status to 'Ready'..."
+        kubectl patch appconfig my-app -n rbac-lab --type=merge --subresource=status -p '{"status": {"phase": "Ready"}}'
+        if [ $? -eq 0 ]; then
+          echo "Status successfully updated! Sleeping..."
+          sleep 3600
+        else
+          echo "Failed to update status. Retrying in 5s..."
+          sleep 5
+        fi
+      done
